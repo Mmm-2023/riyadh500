@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
 import { Portrait } from './Portrait'
 import { leaderBySlug } from '../content/example'
 import { useSession } from '../state/session'
@@ -105,6 +106,7 @@ export function VoteSheet() {
               </button>
             </form>
             <p className="mt-4 text-[15px] leading-[22px] text-n-600">We use your email only to verify you. One vote per leader.</p>
+            <p className="mt-2 text-[15px] leading-[22px] text-n-600">Read how we handle your data in the <Link to="/privacy" className="font-semibold underline underline-offset-4" onClick={session.closeSheet}>privacy notice</Link>.</p>
           </>
         ) : null}
 

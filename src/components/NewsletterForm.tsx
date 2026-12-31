@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
 import { PARTNER_LINE } from '../content/example'
 import { insertMinimal } from '../lib/writes'
 
@@ -56,6 +57,10 @@ export function NewsletterForm({
       </div>
       <p className={`text-[15px] leading-[22px] ${bare || tone === 'green' ? 'text-white/85' : 'text-muted'}`}>
         {bare ? 'Presented by [Example Partner]. Unsubscribe any time.' : PARTNER_LINE}
+      </p>
+      <p className={`text-[15px] leading-[22px] ${bare || tone === 'green' ? 'text-white/85' : 'text-muted'}`}>
+        Read how we handle your email in the{' '}
+        <Link to="/privacy" className="font-semibold underline underline-offset-4">privacy notice</Link>.
       </p>
       {status !== 'idle' ? (
         <p className="text-[15px]" role="status">

@@ -163,6 +163,10 @@ export function NominatePage() {
                     {error}
                   </p>
                 ) : null}
+                <p className="text-[15px] leading-[22px] text-n-600">
+                  Read how we handle your data in the{' '}
+                  <Link to="/privacy" className="font-semibold underline underline-offset-4">privacy notice</Link>.
+                </p>
                 <button type="submit" disabled={busy} className="btn-pill w-full bg-g-600 text-white lg:w-auto lg:px-10">
                   Submit nomination
                 </button>
