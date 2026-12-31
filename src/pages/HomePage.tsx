@@ -51,7 +51,7 @@ export function HomePage() {
           <div className="min-w-0 pb-2 lg:col-span-6 lg:pb-14">
             <p className="text-[15px] leading-5 font-bold tracking-[0.09em] text-g-600 uppercase">The public list</p>
             <h1 className="mt-3 font-serif text-[62px] leading-[56px] tracking-[-0.012em] lg:text-[104px] lg:leading-[92px]">
-              The people who lead <em className="text-g-600 italic">Riyadh</em>. Ranked by&nbsp;you.
+              The people who lead <em className="text-g-600 italic">Riyadh</em>. Ranked by&nbsp;public votes.
             </h1>
             <p className="mt-5 max-w-[470px] text-[18px] leading-[27px] text-n-700">
               Leaders in government, the private sector and family offices, across 13 sectors. Vote, nominate and follow the list.

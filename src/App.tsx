@@ -8,6 +8,7 @@ import { PrivacyPage, TermsPage } from './pages/LegalPage'
 import { NominatePage } from './pages/NominatePage'
 import { PartnersPage } from './pages/PartnersPage'
 import { ProfilePage } from './pages/ProfilePage'
+import { ProfileRequestPage } from './pages/ProfileRequestPage'
 import { SessionProvider } from './state/session'
 
 export default function App() {
@@ -21,6 +22,7 @@ export default function App() {
           <Route path="/sectors/:slug" element={<SectorRedirect />} />
           <Route path="/leaderboard" element={<LeaderboardPage />} />
           <Route path="/leaders/:slug" element={<ProfilePage />} />
+          <Route path="/leaders/:slug/request" element={<ProfileRequestPage />} />
           <Route path="/nominate" element={<NominatePage />} />
           <Route path="/insights" element={<InsightsPage />} />
           <Route path="/partners" element={<PartnersPage />} />
