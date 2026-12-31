@@ -11,6 +11,7 @@ export function VoteSheet() {
   const [digits, setDigits] = useState(['', '', '', '', '', ''])
   const [busy, setBusy] = useState(false)
   const [localError, setLocalError] = useState<string | null>(null)
+  const [adult, setAdult] = useState(false)
 
   if (session.sheet === 'closed') return null
   const error = localError ?? session.sheetError
@@ -18,6 +19,10 @@ export function VoteSheet() {
 
   async function onSend(event: FormEvent) {
     event.preventDefault()
+    if (!adult) {
+      setLocalError('Confirm that you are 18 or over to continue.')
+      return
+    }
     setBusy(true)
     setLocalError(null)
     const message = await session.sendCode(email)
@@ -83,11 +88,21 @@ export function VoteSheet() {
                 </div>
               </div>
             ) : null}
+            <label className="mt-4 flex min-h-11 items-start gap-3 text-[15px] leading-[22px] text-n-700" htmlFor="vote-age">
+              <input
+                id="vote-age"
+                type="checkbox"
+                checked={adult}
+                onChange={(event) => setAdult(event.target.checked)}
+                className="mt-0.5 h-6 w-6 shrink-0 accent-[#006C35]"
+              />
+              <span>I am 18 or over.</span>
+            </label>
             <div className="mt-4 flex flex-col gap-3">
-              <button type="button" className="btn-pill w-full bg-ink text-white" disabled={busy} onClick={() => void session.signInProvider('apple').then((message) => message && setLocalError(message))}>
+              <button type="button" className="btn-pill w-full bg-ink text-white" disabled={busy || !adult} onClick={() => void session.signInProvider('apple').then((message) => message && setLocalError(message))}>
                 Continue with Apple
               </button>
-              <button type="button" className="btn-pill w-full border-[1.5px] border-ink" disabled={busy} onClick={() => void session.signInProvider('google').then((message) => message && setLocalError(message))}>
+              <button type="button" className="btn-pill w-full border-[1.5px] border-ink" disabled={busy || !adult} onClick={() => void session.signInProvider('google').then((message) => message && setLocalError(message))}>
                 Continue with Google
               </button>
             </div>
@@ -101,7 +116,7 @@ export function VoteSheet() {
                 Email
               </label>
               <input id="vote-email" type="email" required autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="name@company.com" className="field min-w-0 flex-1 rounded-full" />
-              <button type="submit" className="btn-pill shrink-0 bg-g-600 px-5 text-white" disabled={busy}>
+              <button type="submit" className="btn-pill shrink-0 bg-g-600 px-5 text-white" disabled={busy || !adult}>
                 Send code
               </button>
             </form>
