@@ -145,3 +145,7 @@
     scroll-behavior: auto !important;
   }
 }
+
+.font-arabic {
+  font-family: 'Noto Sans Arabic', 'Schibsted Grotesk', system-ui, sans-serif;
+}

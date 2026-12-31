@@ -34,6 +34,10 @@ export function PrivacyPage() {
     <>
       <Seo meta={pageMetaForPath('/privacy')} />
       <div className="mx-auto max-w-3xl px-5 py-12">
+        <nav aria-label="Language" className="mb-4 flex gap-4 text-[16px]">
+          <span aria-current="page" className="inline-flex min-h-11 items-center font-bold">English</span>
+          <Link to="/privacy/ar" hrefLang="ar" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">Arabic</Link>
+        </nav>
         <p className="text-[15px] leading-5 font-bold tracking-[0.09em] text-g-600 uppercase">Privacy</p>
         <h1 className="mt-2 font-serif text-[48px] leading-[48px] lg:text-[64px] lg:leading-[62px]">Privacy notice</h1>
         <p className="mt-3 text-[15px] leading-5 text-n-600">Last updated: placeholder</p>

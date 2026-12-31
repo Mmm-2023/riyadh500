@@ -60,6 +60,13 @@ const PAGES: Record<string, PageMeta> = {
       'Riyadh 500 stores your email for a vote, a nomination or the newsletter. Votes are not shown with your name. Nominations are not public. Example profiles are not real people.',
     canonical: `${SITE_ORIGIN}/privacy`,
   },
+  '/privacy/ar': {
+    path: '/privacy/ar',
+    title: 'Privacy notice in Arabic | Riyadh 500',
+    description:
+      'The Arabic version of the Riyadh 500 privacy notice. Placeholder text for now. Votes are not shown with your name, and nominations are not public.',
+    canonical: SITE_ORIGIN + '/privacy/ar',
+  },
   '/terms': {
     path: '/terms',
     title: 'Terms | Riyadh 500',

@@ -5,6 +5,7 @@ import { HomePage } from './pages/HomePage'
 import { InsightsPage } from './pages/InsightsPage'
 import { LeaderboardPage } from './pages/LeaderboardPage'
 import { PrivacyPage, TermsPage } from './pages/LegalPage'
+import { PrivacyArabicPage } from './pages/PrivacyArabicPage'
 import { NewsletterConfirmPage, NewsletterUnsubscribePage } from './pages/NewsletterPages'
 import { NominatePage } from './pages/NominatePage'
 import { PartnersPage } from './pages/PartnersPage'
@@ -30,6 +31,7 @@ export default function App() {
           <Route path="/newsletter/confirm" element={<NewsletterConfirmPage />} />
           <Route path="/newsletter/unsubscribe" element={<NewsletterUnsubscribePage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/privacy/ar" element={<PrivacyArabicPage />} />
           <Route path="/terms" element={<TermsPage />} />
           <Route path="*" element={<Missing />} />
         </Route>
