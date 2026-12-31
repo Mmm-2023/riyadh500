@@ -1,15 +1,27 @@
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { NewsletterForm } from '../components/NewsletterForm'
 import { Portrait } from '../components/Portrait'
 import { Seo } from '../components/Seo'
 import { EXAMPLE_LEADERS, GROUPS, sectorBySlug, leaderBySlug } from '../content/example'
 import { pageMetaForPath, profileMeta } from '../content/seo'
+import { hiddenProfileSlugs } from '../lib/writes'
 import { useSession } from '../state/session'
 
 export function ProfilePage() {
   const { slug = '' } = useParams()
   const leader = leaderBySlug(slug)
   const session = useSession()
+  const [hidden, setHidden] = useState(false)
+  useEffect(() => {
+    let active = true
+    void hiddenProfileSlugs().then((slugs) => {
+      if (active) setHidden(slugs.has(slug))
+    })
+    return () => {
+      active = false
+    }
+  }, [slug])
   if (!leader) {
     return (
       <>
@@ -19,6 +31,20 @@ export function ProfilePage() {
           <Link to="/leaderboard" className="btn-pill mt-6 bg-ink text-white">
             Back to the list
           </Link>
+        </div>
+      </>
+    )
+  }
+  if (hidden) {
+    return (
+      <>
+        <Seo meta={pageMetaForPath('/leaderboard')} />
+        <div className="mx-auto max-w-3xl px-5 py-16">
+          <h1 className="font-serif text-[44px] leading-[44px]">This profile is hidden.</h1>
+          <p className="mt-4 text-[17px] leading-[26px] text-n-700">
+            A correction or removal request for this profile is under review, so the profile is hidden until the review is finished.
+          </p>
+          <Link to="/leaderboard" className="btn-pill mt-6 bg-ink text-white">Back to the list</Link>
         </div>
       </>
     )
@@ -79,7 +105,7 @@ export function ProfilePage() {
                 </div>
                 <div className="py-3">
                   <p className="font-serif text-[40px] leading-10">{leader.votes.toLocaleString('en-GB')}</p>
-                  <p className="mt-1 text-[15px] leading-5 text-n-600">votes (example)</p>
+                  <p className="mt-1 text-[15px] leading-5 text-n-600">votes (example), ranked by public votes</p>
                 </div>
                 <div className="py-3">
                   <p className="font-serif text-[40px] leading-10">#4</p>
@@ -90,7 +116,7 @@ export function ProfilePage() {
                 <div className="flex items-center justify-between gap-4">
                   <p className="text-[32px] leading-8 font-bold">
                     {leader.votes.toLocaleString('en-GB')}
-                    <span className="mt-1 block text-[15px] leading-5 font-normal text-white/75">votes (example)</span>
+                    <span className="mt-1 block text-[15px] leading-5 font-normal text-white/75">votes (example), ranked by public votes</span>
                   </p>
                   <button
                     type="button"
@@ -129,7 +155,10 @@ export function ProfilePage() {
                   ].map(([when, what]) => (
                     <div key={when} className="flex gap-4 border-b border-ink py-4">
                       <span className="w-[120px] shrink-0 text-[15px] font-bold text-g-600">{when}</span>
-                      <span className="text-[16px] leading-6">{what}</span>
+                      <span className="text-[16px] leading-6">
+                        {what}
+                        <span className="mt-1 block text-[15px] leading-5 text-n-600">Source: example source, link added before publication</span>
+                      </span>
                     </div>
                   ))}
                 </div>
@@ -152,8 +181,8 @@ export function ProfilePage() {
                   <p className="mt-2 text-[15px] text-n-500">Example item, 26 Oct 2026 (example date)</p>
                 </article>
               </section>
-              <Link to="/nominate" className="inline-flex min-h-11 items-center text-[16px] font-semibold underline underline-offset-4">
-                Suggest a correction
+              <Link to={'/leaders/' + leader.slug + '/request'} className="inline-flex min-h-11 items-center text-[16px] font-semibold underline underline-offset-4">
+                Correct or remove my profile
               </Link>
             </div>
           </div>

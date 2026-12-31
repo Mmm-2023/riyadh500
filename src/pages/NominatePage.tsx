@@ -146,6 +146,7 @@ export function NominatePage() {
                     className="field min-h-[132px] py-3"
                   />
                   <p className="mt-1 text-right text-[15px] text-n-500">{why.length} of 400 characters</p>
+                  <p className="mt-1 text-[15px] leading-5 text-n-600">Our team reviews this text before anything is shown publicly.</p>
                 </label>
                 <label className="block">
                   <span className="mb-2 block text-[16px] font-bold">
