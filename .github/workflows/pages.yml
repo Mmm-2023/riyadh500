@@ -2,7 +2,8 @@ name: Deploy GitHub Pages
 
 on:
   push:
-    branches: [main, cursor/wave-0-shell-ef4d]
+    branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -11,7 +12,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -23,11 +24,14 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Configure Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
       - run: npm ci
       - name: Build
         env:
           GITHUB_PAGES: 'true'
-          VITE_BASE_PATH: /
+          VITE_BASE_PATH: /riyadh500/
           VITE_SUPABASE_URL: https://gyvagpbyvvztkfnmixva.supabase.co
           VITE_SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd5dmFncGJ5dnZ6dGtmbm1peHZhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAwOTU1NjUsImV4cCI6MjEwNTY3MTU2NX0.9qexbJl6UHSqhn88tjCn1fGvUnsGzAkDcF9nPSxefmE
         run: npm run build
@@ -35,8 +39,7 @@ jobs:
         run: |
           test -f dist/.nojekyll
           test -f dist/404.html
-          test -f dist/CNAME
-          grep -qx 'riyadh500.com' dist/CNAME
+          test ! -e dist/CNAME
           test -f dist/browse/index.html
           test -f dist/leaderboard/index.html
           test -f dist/nominate/index.html
@@ -47,9 +50,9 @@ jobs:
           grep -q 'Ranked by' dist/index.html
           grep -q 'Example profile' dist/leaders/example-leader-a/index.html
           grep -q 'Rank is never for sale' dist/partners/index.html
-          grep -Eq '(src|href)="/assets/' dist/index.html
-          if grep -q '/riyadh500/' dist/index.html; then
-            echo 'project subpath leaked into Pages index'
+          grep -Eq '(src|href)="/riyadh500/assets/' dist/index.html
+          if grep -Eq '(src|href)="/assets/' dist/index.html; then
+            echo 'root asset path leaked into Pages index'
             exit 1
           fi
           if grep -R -E -i -q 'calendar\.app\.google|nammco|board arabia|jeddah' dist; then
@@ -61,6 +64,7 @@ jobs:
           path: dist
 
   deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     environment:

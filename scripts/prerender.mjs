@@ -166,9 +166,9 @@ const shellHtml = fs.readFileSync(path.join(dist, 'shell.html'))
 fs.writeFileSync(path.join(dist, '404.html'), shellHtml)
 fs.writeFileSync(path.join(dist, '.nojekyll'), '')
 
-const cname = fs.readFileSync(path.join(dist, 'CNAME'), 'utf8').trim()
-if (cname !== 'riyadh500.com') {
-  throw new Error(`CNAME must be riyadh500.com, got ${cname}`)
+// Staging is the github.io project site. riyadh500.com is not registered, so no CNAME ships.
+if (fs.existsSync(path.join(dist, 'CNAME'))) {
+  throw new Error('dist/CNAME must not exist until the custom domain is registered')
 }
 
 assertDistClean(dist)

@@ -6,7 +6,7 @@ Public ranked list of the top 500 business leaders in Riyadh, across 13 sectors.
 
 - Vite, React 19, TypeScript, React Router, Tailwind CSS v4
 - Supabase (`@supabase/supabase-js`)
-- GitHub Pages at the domain root (`riyadh500.com`, base path `/`)
+- GitHub Pages staging at `https://mmm-2023.github.io/riyadh500/` (base path `/riyadh500/`)
 
 ## What is on the site
 
@@ -38,7 +38,7 @@ npm install
 npm run dev
 ```
 
-`npm run build` typechecks, builds the Vite app, and prerenders the public routes into `dist/` with `CNAME`, `.nojekyll`, and a `404.html` SPA fallback.
+`npm run build` typechecks, builds the Vite app, and prerenders the public routes into `dist/` with `.nojekyll` and a `404.html` SPA fallback. No `CNAME` is shipped while staging.
 
 ## Deploy
 
@@ -51,4 +51,4 @@ Point `riyadh500.com` at GitHub Pages when ready:
 - Apex: A records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
 - `www`: CNAME `Mmm-2023.github.io`
 
-The Pages artifact ships `CNAME` as `riyadh500.com`. The site is built for that host at `/`, not for a `/riyadh500/` project subpath. Until the custom domain resolves, GitHub may also expose the project site at `https://mmm-2023.github.io/riyadh500`.
+`riyadh500.com` is not registered yet, so the artifact ships no `CNAME` and the site is built for the project subpath `/riyadh500/`. Staging is `https://mmm-2023.github.io/riyadh500/`. The custom domain and a root base path come later, once the domain is bought.
